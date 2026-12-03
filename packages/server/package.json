@@ -1,0 +1,26 @@
+{
+  "name": "@diffly/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Claude -> OpenUI Lang streaming backend. Plain Node (no build) so diffly-node can host it.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "node --check server.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@openuidev/react-headless": "^0.20.2",
+    "@openuidev/react-lang": "^1.2.0",
+    "@openuidev/react-ui": "^0.20.2",
+    "esbuild": "^0.28.2",
+    "openai": "^7.68.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7",
+    "zustand": "^4.5.7",
+    "vite": "^8.4.1"
+  },
+  "license": "AGPL-3.0-only"
+}

@@ -1,0 +1,15 @@
+[package]
+name = "diffly"
+description = "Diffly: apps that carry their own builder. Runs the Diffly server on an embedded Node.js runtime."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[[bin]]
+name = "diffly"
+path = "src/main.rs"
+
+[dependencies]
+diffly-node.workspace = true

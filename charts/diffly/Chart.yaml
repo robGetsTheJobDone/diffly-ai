@@ -1,0 +1,10 @@
+apiVersion: v2
+name: diffly
+description: Diffly — apps that carry their own builder. An AI agent inside the running app evolves its UI, backend and data, versioned with instant rollback.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://diffly.ai
+sources:
+  - https://github.com/robGetsTheJobDone/diffly-ai
+keywords: [ai, agent, app-builder, generative-ui, low-code]

@@ -1,0 +1,12 @@
+**/node_modules
+target
+.git
+.diffly
+.bucker
+.env
+.env.*
+!.env.example
+**/dist
+crates
+charts
+*.log

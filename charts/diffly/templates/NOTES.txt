@@ -1,0 +1,21 @@
+Diffly is starting. It runs agent-written code: keep this instance private.
+
+1. Get your access token:
+
+   kubectl get secret --namespace {{ .Release.Namespace }} {{ include "diffly.authSecret" . }} \
+     -o jsonpath="{.data.DIFFLY_AUTH_TOKEN}" | base64 -d; echo
+
+2. Open it:
+{{- if .Values.ingress.enabled }}
+{{- range .Values.ingress.hosts }}
+   http{{ if $.Values.ingress.tls }}s{{ end }}://{{ .host }}/
+{{- end }}
+{{- else }}
+   kubectl port-forward --namespace {{ .Release.Namespace }} svc/{{ include "diffly.fullname" . }} 8787:{{ .Values.service.port }}
+   then open http://127.0.0.1:8787 and paste the token.
+{{- end }}
+
+3. Press z z anywhere in the app for the rescue panel (chat, versions, restore).
+{{ if not (or .Values.llm.existingSecret .Values.llm.apiKeys.openai .Values.llm.apiKeys.anthropic) }}
+WARNING: no LLM API key configured. Set llm.apiKeys.openai (or llm.existingSecret) to let the agent build.
+{{- end }}

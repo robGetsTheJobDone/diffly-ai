@@ -1,0 +1,15 @@
+[package]
+name = "diffly-node"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Embed the real Node.js runtime (libnode) in a Rust process"
+links = "node"
+build = "build.rs"
+
+[dependencies]
+
+[build-dependencies]
+cc = "1"

@@ -1,0 +1,11 @@
+.app-shell { display: grid; grid-template-columns: 200px 1fr; grid-template-rows: minmax(0, 1fr); height: 100%; overflow: hidden; }
+.app-shell.with-chat { grid-template-columns: 200px 1fr minmax(360px, 34%); }
+.app-nav { display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; background: #fff; border-right: 1px solid #e2e2de; }
+.app-brand { font-weight: 700; padding: 4px 10px 12px; }
+.app-nav a { padding: 7px 10px; border-radius: 6px; color: #333; text-decoration: none; font-size: 14px; }
+.app-nav a:hover { background: #f2f2ee; }
+.app-nav a.active { background: #1a1a1a; color: #fff; }
+.app-nav-spacer { flex: 1; }
+.app-nav button { font: inherit; font-size: 13px; padding: 6px 10px; border: 1px solid #d4d4cf; background: #fff; border-radius: 6px; cursor: pointer; }
+.app-main { overflow: auto; padding: 24px 28px; min-width: 0; }
+.app-chat { border-left: 1px solid #e2e2de; min-width: 0; min-height: 0; }

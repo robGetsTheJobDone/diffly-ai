@@ -1,0 +1,24 @@
+{
+  "name": "diffly",
+  "private": true,
+  "description": "Diffly: apps that carry their own builder. An AI agent lives inside the running app and evolves its UI, backend and data — versioned, with instant rollback.",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://diffly.ai",
+  "repository": "github:robGetsTheJobDone/diffly-ai",
+  "packageManager": "pnpm@10.15.0",
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "dev": "pnpm --filter @diffly/server start",
+    "dev:web": "pnpm --filter @diffly/web dev",
+    "serve:embedded": "cargo run -q -p diffly -- serve",
+    "build": "pnpm -r build && cargo build --workspace",
+    "test": "pnpm -r test && cargo test --workspace",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "cargo clippy --workspace --all-targets -- -D warnings && helm lint charts/diffly",
+    "fmt": "cargo fmt --all"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

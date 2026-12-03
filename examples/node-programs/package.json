@@ -1,0 +1,14 @@
+{
+  "name": "@diffly/example-node-programs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ordinary Node programs used to exercise the embedded runtime in crates/diffly-node",
+  "scripts": {
+    "test": "node server.mjs && node legacy.cjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "license": "AGPL-3.0-only"
+}

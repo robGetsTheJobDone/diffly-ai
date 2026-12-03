@@ -1,0 +1,98 @@
+# Diffly runs agent-written code. Treat access to this instance like shell access to its pod.
+
+image:
+  repository: ghcr.io/robgetsthejobdone/diffly-ai
+  tag: ""            # defaults to the chart appVersion
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+auth:
+  # Access token for the UI and API (login page / `Authorization: Bearer`).
+  # Empty = generate a random token on install and keep it across upgrades.
+  token: ""
+  # Use an existing Secret instead; it must contain the key DIFFLY_AUTH_TOKEN.
+  existingSecret: ""
+
+llm:
+  provider: openai          # openai | anthropic
+  openai:
+    model: gpt-6.2-sol
+  anthropic:
+    model: claude-opus-5-5
+    effort: medium
+  # Provide keys inline (stored in a chart-managed Secret) ...
+  apiKeys:
+    openai: ""
+    anthropic: ""
+  # ... or reference an existing Secret with OPENAI_API_KEY and/or ANTHROPIC_API_KEY.
+  existingSecret: ""
+
+# Extra environment variables for the container, e.g. secrets the agent's functions read from process.env.
+extraEnv: []
+extraEnvFrom: []
+
+persistence:
+  # Holds the versioned app code (vfs.db), app data (app.db) and npm packages the agent installs.
+  enabled: true
+  size: 5Gi
+  storageClass: ""
+  accessModes: [ReadWriteOnce]
+  existingClaim: ""
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: ""
+  # Chat responses stream and HMR uses websockets. For ingress-nginx, for example:
+  #   nginx.ingress.kubernetes.io/proxy-buffering: "off"
+  #   nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+  annotations: {}
+  hosts:
+    - host: diffly.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    memory: 2Gi
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: [ALL]
+
+networkPolicy:
+  # Restrict who can reach Diffly. Egress stays open: the agent calls the LLM API and the npm registry.
+  enabled: false
+  ingressFrom: []   # e.g. [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: ingress-nginx}}}]
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
